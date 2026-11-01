@@ -128,7 +128,6 @@ export function DesignSystemPage() {
           <Pill active>{t.nav.all}</Pill>
           <Pill>{t.nav.work}</Pill>
           <Pill variant="outlined" icon="sun">{t.header.themeLight}</Pill>
-          <Pill variant="outlined" icon="wave" aria-pressed>{t.header.smoothScroll}</Pill>
         </div>
         <div className={styles.row}>
           <Tag>2026</Tag>

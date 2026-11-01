@@ -2,12 +2,10 @@ import type { Dict } from './zh'
 
 export const en: Dict = {
   a11y: { skip: 'Skip to main content' },
-  nav: { label: 'Filter cards', all: 'All', about: 'About', work: 'Work', side: 'Side Quests' },
+  nav: { label: 'Filter cards', all: 'All', about: 'About', work: 'Work' },
   header: {
     home: 'Back to home',
     settings: 'Display settings',
-    smoothScroll: 'Smooth scroll',
-    smoothScrollUnavailable: 'Smooth scroll is off because your system prefers reduced motion',
     themeLight: 'Light',
     themeDark: 'Dark',
     toDark: 'Switch to dark mode',

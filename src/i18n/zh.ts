@@ -1,11 +1,9 @@
 export const zh = {
   a11y: { skip: '跳到主要內容' },
-  nav: { label: '篩選卡片', all: '全部', about: '關於', work: '作品', side: 'Side Quests' },
+  nav: { label: '篩選卡片', all: '全部', about: '關於', work: '作品' },
   header: {
     home: '回到首頁',
     settings: '顯示設定',
-    smoothScroll: '平滑捲動',
-    smoothScrollUnavailable: '系統已設定減少動態效果，無法開啟平滑捲動',
     themeLight: '淺色',
     themeDark: '深色',
     toDark: '切換為深色模式',

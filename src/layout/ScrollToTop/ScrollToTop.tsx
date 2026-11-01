@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { scrollToTop } from '../../hooks/useSmoothScroll'
+import { scrollToTop } from '../../lib/scroll'
 import { useI18n } from '../../i18n/useI18n'
 import { cx } from '../../lib/cx'
 import { Icon } from '../../ui/Icon/Icon'

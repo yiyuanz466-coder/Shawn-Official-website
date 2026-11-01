@@ -1,7 +1,7 @@
 import type { Project } from './projects'
 import type { Category, HomeCard } from './schema'
 
-export const FILTERS = ['all', 'about', 'work', 'side'] as const
+export const FILTERS = ['all', 'about', 'work'] as const
 export type Filter = (typeof FILTERS)[number]
 
 export function parseFilter(value: string | null): Filter {

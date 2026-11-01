@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { CARD_SIZES, CARD_TONES } from '../styles/tokens'
 
-export const CATEGORIES = ['about', 'work', 'side'] as const
+export const CATEGORIES = ['about', 'work'] as const
 
 const cardSize = z.enum(CARD_SIZES)
 const cardTone = z.enum(CARD_TONES)

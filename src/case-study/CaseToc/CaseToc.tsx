@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react'
-import { scrollToElement } from '../../hooks/useSmoothScroll'
+import { scrollToElement } from '../../lib/scroll'
 import { useI18n } from '../../i18n/useI18n'
 import styles from './CaseToc.module.css'
 
