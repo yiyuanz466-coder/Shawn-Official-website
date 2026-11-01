@@ -5,8 +5,15 @@
   "cardSize": "2x2",
   "cardTone": "ink",
   "tags": [
-    "UI Design",
-    "Logitech"
+    "Innovation",
+    "Front-End",
+    "Keyboard"
   ],
+  "link": "logitech/",
+  "cover": "images/cover.jpg",
+  "coverAlt": {
+    "zh": "白色 G512-X 機械鍵盤搭配透明掌托，在深色桌面上發出藍粉漸層 RGB 燈光",
+    "en": "A white G512-X mechanical keyboard with a clear palm rest glowing in blue-to-pink RGB light on a dark desk"
+  },
   "protected": false
 }

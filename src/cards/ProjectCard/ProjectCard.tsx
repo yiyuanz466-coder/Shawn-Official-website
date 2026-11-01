@@ -8,6 +8,7 @@ type ProjectCardProps = {
   size: CardSize
   tone: CardTone
   href: string
+  reloadDocument?: boolean
   title: string
   summary: string
   year: number
@@ -18,9 +19,9 @@ type ProjectCardProps = {
   lockedLabel: string
 }
 
-export function ProjectCard({ size, tone, href, title, summary, year, tags, cover, coverAlt, locked, lockedLabel }: ProjectCardProps) {
+export function ProjectCard({ size, tone, href, reloadDocument, title, summary, year, tags, cover, coverAlt, locked, lockedLabel }: ProjectCardProps) {
   return (
-    <Card size={size} tone={tone} href={href} className={styles.card}>
+    <Card size={size} tone={tone} href={href} reloadDocument={reloadDocument} className={styles.card}>
       {cover ? (
         <img className={styles.cover} src={cover} alt={coverAlt} loading="lazy" decoding="async" />
       ) : (

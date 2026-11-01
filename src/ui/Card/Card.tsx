@@ -10,6 +10,8 @@ type CardProps = {
   tone?: CardTone
   /** 有值時整張卡片可點擊：站內路徑用 Link，http / mailto 用 <a>。 */
   href?: string
+  /** 站內路徑但不屬於這個 SPA（例如 public/ 底下的獨立網頁）：整頁重新載入。 */
+  reloadDocument?: boolean
   /** 可點擊卡片的無障礙名稱（卡片內容不足以說明去向時使用）。 */
   label?: string
   className?: string
@@ -18,7 +20,7 @@ type CardProps = {
 
 const isExternal = (href: string) => /^(https?:|mailto:)/.test(href)
 
-export function Card({ size = '1x1', tone = 'surface', href, label, className, children }: CardProps) {
+export function Card({ size = '1x1', tone = 'surface', href, reloadDocument, label, className, children }: CardProps) {
   const { ref, shown } = useReveal<HTMLElement>()
   const common = {
     className: cx(styles.card, href && styles.interactive, className),
@@ -44,7 +46,7 @@ export function Card({ size = '1x1', tone = 'surface', href, label, className, c
     )
   }
   return (
-    <Link ref={ref as Ref<HTMLAnchorElement>} to={href} {...common}>
+    <Link ref={ref as Ref<HTMLAnchorElement>} to={href} reloadDocument={reloadDocument} {...common}>
       {children}
     </Link>
   )

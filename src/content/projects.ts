@@ -84,6 +84,12 @@ export function resolveAsset(slug: string, path?: string): string | undefined {
   return assetFiles[`/content/projects/${slug}/${path.replace(/^\.\//, '')}`]
 }
 
+/** 作品要連到的網址：一般是案例頁；meta.json 有 link 時改開那個獨立網頁（整頁重新載入，離開這個 SPA）。 */
+export function projectHref(project: Project, lang: Lang) {
+  const { link } = project.meta
+  return link ? { href: `/${link}`, reloadDocument: true } : { href: `/${lang}/work/${project.slug}`, reloadDocument: false }
+}
+
 export function getNextProject(slug: string): Project | undefined {
   const list = getProjects()
   if (list.length < 2) return undefined

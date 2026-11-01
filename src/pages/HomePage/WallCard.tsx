@@ -4,7 +4,7 @@ import { PhotoCard } from '../../cards/PhotoCard/PhotoCard'
 import { ProjectCard } from '../../cards/ProjectCard/ProjectCard'
 import { QuoteCard } from '../../cards/QuoteCard/QuoteCard'
 import { StatCard } from '../../cards/StatCard/StatCard'
-import { resolveAsset, resolveLang } from '../../content/projects'
+import { projectHref, resolveAsset, resolveLang } from '../../content/projects'
 import { getProfile, getSiteAsset, getSiteText } from '../../content/site'
 import type { WallItem } from '../../content/wall'
 import { useI18n } from '../../i18n/useI18n'
@@ -20,7 +20,7 @@ export function WallCard({ item }: { item: WallItem }) {
       <ProjectCard
         size={project.meta.cardSize}
         tone={project.meta.cardTone}
-        href={`/${lang}/work/${project.slug}`}
+        {...projectHref(project, lang)}
         title={frontmatter.title}
         summary={frontmatter.summary}
         year={project.meta.year}

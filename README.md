@@ -8,7 +8,8 @@ Vite + React + TypeScript 作品集網站。設計規範請見 [DESIGN_GUIDELINE
 npm install
 npm run dev        # http://localhost:5173
 npm run validate   # 檢查 content/ 的內容是否正確
-npm run build      # 驗證內容 → 型別檢查 → 建置到 dist/
+npm run build:logitech  # 把 Logitech-project 輸出到 public/logitech/（網址 /logitech/）
+npm run build      # 驗證內容 → 型別檢查 → 建置 Logitech-project → 建置到 dist/
 ```
 
 ## 新增一個作品
@@ -21,6 +22,7 @@ npm run build      # 驗證內容 → 型別檢查 → 建置到 dist/
    - `cardTone`：`purple` / `violet-dark` / `coral` / `ink` / `lavender` / `teal` / `surface`
    - `cover` 與 `coverAlt`（選填）：例如 `"cover": "images/cover.jpg"`
    - `protected`：`true` 時需要密碼（密碼設定在 `src/config.ts`）
+   - `link`（選填）：卡片改為打開網站裡的獨立網頁，例如 `"link": "logitech/"`，不進入案例頁
 3. 撰寫 `zh.mdx` 與 `en.mdx`（只寫一種語言也可以，另一種語言會顯示提示）。
    - frontmatter 裡的純數字請加引號，例如 `timeline: "2025"`。
 4. 圖片放進 `images/`。

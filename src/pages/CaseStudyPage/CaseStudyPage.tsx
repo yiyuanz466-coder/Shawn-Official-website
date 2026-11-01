@@ -7,7 +7,7 @@ import { NextProject } from '../../case-study/NextProject/NextProject'
 import { PasswordGate } from '../../case-study/PasswordGate/PasswordGate'
 import { ReadingProgress } from '../../case-study/ReadingProgress/ReadingProgress'
 import { ProjectProvider } from '../../content/ProjectContext'
-import { getNextProject, getProject, loadBody, resolveAsset, resolveLang, type Project } from '../../content/projects'
+import { getNextProject, getProject, loadBody, projectHref, resolveAsset, resolveLang, type Project } from '../../content/projects'
 import { useDocumentMeta } from '../../hooks/useDocumentMeta'
 import type { Lang } from '../../i18n/langs'
 import { useI18n } from '../../i18n/useI18n'
@@ -54,7 +54,7 @@ function CaseStudy({ project, lang }: { project: Project; lang: Lang }) {
         <Suspense fallback={<p className={styles.loading} aria-busy="true">{t.case.loading}</p>}>
           <CaseBody Body={Body} />
         </Suspense>
-        {next && <NextProject to={`/${lang}/work/${next.slug}`} label={t.case.next} title={nextTitle} tone={next.meta.cardTone} />}
+        {next && <NextProject {...projectHref(next, lang)} label={t.case.next} title={nextTitle} tone={next.meta.cardTone} />}
       </article>
     </ProjectProvider>
   )

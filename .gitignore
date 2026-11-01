@@ -20,3 +20,10 @@ content/projects/*/*.MP4
 content/projects/*/*.mov
 content/projects/*/*.pdf
 content/projects/*/*.pptx
+
+# Logitech-project 的建置結果（由 npm run build:logitech 產生）
+public/logitech/
+
+# 原始的 Logitech 專案資料夾（含 passwords_enc_mecha.ini 與 node_modules），只留在本機
+content/projects/*/polar/
+passwords_enc_mecha.ini

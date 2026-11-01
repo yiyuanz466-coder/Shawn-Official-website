@@ -18,6 +18,8 @@ export const projectMetaSchema = z
     cover: z.string().optional(),
     coverAlt: localized.optional(),
     tags: z.array(z.string()).default([]),
+    /** 有值時卡片改為打開網站裡的獨立網頁（相對網站根目錄，例如 "logitech/"），不進入案例頁 */
+    link: z.string().regex(/^[^/].*\/$/, '請用相對路徑並以 / 結尾，例如 "logitech/"').optional(),
     protected: z.boolean().default(false),
   })
   .refine((meta) => !meta.cover || meta.coverAlt, {
