@@ -1,0 +1,230 @@
+.deck {
+  margin-block: var(--space-8);
+}
+.deck:focus {
+  outline: none;
+}
+
+/* ---- 投影片 ---- */
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  touch-action: pan-y;
+  user-select: none;
+}
+.stage:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.slide[data-active] {
+  opacity: 1;
+}
+.progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+/* ---- 控制列 ---- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.nav,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.counter {
+  min-width: 4.5em;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+/* .controls 前綴：蓋過內文對 a 的連結樣式（顏色、底線） */
+.controls .iconButton,
+.controls .textButton,
+.controls .primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+.iconButton {
+  width: 44px;
+}
+.textButton,
+.primaryButton {
+  padding: 0 var(--space-5);
+}
+.iconButton:hover:not(:disabled),
+.textButton:hover {
+  background: var(--color-surface-raised);
+}
+.iconButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.controls .primaryButton {
+  border-color: transparent;
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.primaryButton:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+.hint {
+  font-size: var(--text-sm);
+}
+
+/* ---- 縮圖 ---- */
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.thumb {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  background: var(--color-surface-raised);
+  opacity: 0.6;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+.thumb:hover {
+  opacity: 0.9;
+}
+.thumb[aria-current] {
+  opacity: 1;
+  border-color: var(--color-accent);
+}
+.thumbImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.thumbNumber {
+  position: absolute;
+  left: var(--space-1);
+  bottom: var(--space-1);
+  min-width: 20px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--text-xs);
+  line-height: 20px;
+  text-align: center;
+}
+.caption {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---- 簡報模式：全螢幕黑底，投影片置中，控制列浮在下方 ---- */
+.deck[data-presenting] {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+.deck[data-presenting] .stage {
+  flex: 1;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  cursor: pointer;
+}
+.deck[data-presenting] .progress {
+  background: rgba(255, 255, 255, 0.12);
+}
+.deck[data-presenting] .controls {
+  position: absolute;
+  inset: auto var(--space-4) var(--space-4) var(--space-4);
+  margin: 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: rgba(20, 19, 22, 0.78);
+  color: #edebe7;
+  backdrop-filter: blur(8px);
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.deck[data-presenting] .counter,
+.deck[data-presenting] .hint {
+  color: #c9c6bf;
+}
+.deck[data-presenting] .iconButton,
+.deck[data-presenting] .textButton {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #edebe7;
+}
+.deck[data-presenting] .iconButton:hover:not(:disabled),
+.deck[data-presenting] .textButton:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.deck[data-idle] {
+  cursor: none;
+}
+.deck[data-idle] .stage {
+  cursor: none;
+}
+.deck[data-idle] .controls {
+  opacity: 0;
+}
+
+@media (max-width: 639px) {
+  .hint {
+    display: none;
+  }
+}

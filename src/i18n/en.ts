@@ -30,6 +30,17 @@ export const en: Dict = {
     placeholderImage: 'Image coming soon',
     before: 'Before',
     after: 'After',
+    deck: {
+      label: 'Slides',
+      prev: 'Previous slide',
+      next: 'Next slide',
+      present: 'Present',
+      exit: 'Exit presentation',
+      download: 'Download PDF',
+      goTo: 'Go to slide {n}',
+      status: 'Slide {n} of {total}',
+      hint: 'Use ← → to navigate, Esc to exit',
+    },
   },
   gate: {
     title: 'This case study is under NDA',

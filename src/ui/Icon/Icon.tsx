@@ -16,6 +16,7 @@ const ICONS = {
   sliders: { d: 'M4 7h9 M17 7h3 M15 5v4 M4 17h3 M11 17h9 M9 15v4' },
   download: { d: 'M12 4v11 M7 10.5l5 5 5-5 M5 20h14' },
   close: { d: 'M6 6l12 12 M18 6 6 18' },
+  expand: { d: 'M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5' },
   quote: {
     filled: true,
     d: 'M9.6 6C6.5 7.3 4.5 10 4.5 13.4V18h5.8v-5.6H7.6c.2-1.9 1.4-3.4 3.2-4.3zm9 0c-3.1 1.3-5.1 4-5.1 7.4V18h5.8v-5.6h-2.7c.2-1.9 1.4-3.4 3.2-4.3z',

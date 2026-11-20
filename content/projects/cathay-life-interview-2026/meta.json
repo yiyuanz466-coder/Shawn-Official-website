@@ -1,0 +1,14 @@
+{
+  "order": 0,
+  "year": 2026,
+  "category": "work",
+  "cardSize": "2x2",
+  "cardTone": "teal",
+  "cover": "images/cover.jpg",
+  "coverAlt": {
+    "zh": "國泰人壽數位科技面試簡報封面，綠色國泰人壽 Logo 下方寫著張上元 Shawn Chang 與日期 2026/11/21",
+    "en": "Cover slide of the Cathay Life digital technology interview deck, with the green Cathay Life logo above Shawn Chang's name and the date 2026/11/21"
+  },
+  "tags": ["Interview", "Data Analytics", "UX Research"],
+  "protected": false
+}

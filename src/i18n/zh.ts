@@ -28,6 +28,17 @@ export const zh = {
     placeholderImage: '待補圖片',
     before: '改版前',
     after: '改版後',
+    deck: {
+      label: '簡報',
+      prev: '上一張',
+      next: '下一張',
+      present: '簡報模式',
+      exit: '離開簡報模式',
+      download: '下載 PDF',
+      goTo: '跳到第 {n} 張',
+      status: '第 {n} 張，共 {total} 張',
+      hint: '← → 鍵切換，Esc 離開',
+    },
   },
   gate: {
     title: '這個案例受保密協議保護',
